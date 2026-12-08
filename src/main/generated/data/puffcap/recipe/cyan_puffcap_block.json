@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "s": "puffcap:cyan_spore_cap"
+  },
+  "pattern": [
+    "ss",
+    "ss"
+  ],
+  "result": {
+    "id": "puffcap:cyan_puffcap_block"
+  }
+}

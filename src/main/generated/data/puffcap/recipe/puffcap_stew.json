@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "#puffcap:spore_caps",
+    "#puffcap:spore_caps"
+  ],
+  "result": {
+    "id": "puffcap:puffcap_stew"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "puffcap:block/lime_puffcap_block"
+  }
+}

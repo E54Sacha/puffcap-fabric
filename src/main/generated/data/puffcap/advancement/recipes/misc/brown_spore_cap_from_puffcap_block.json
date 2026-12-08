@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_brown_puffcap_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "puffcap:brown_puffcap_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "puffcap:brown_spore_cap_from_puffcap_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_brown_puffcap_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "puffcap:brown_spore_cap_from_puffcap_block"
+    ]
+  }
+}

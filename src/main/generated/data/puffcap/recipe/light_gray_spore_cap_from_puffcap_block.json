@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "puffcap:light_gray_puffcap_block"
+  ],
+  "result": {
+    "count": 4,
+    "id": "puffcap:light_gray_spore_cap"
+  }
+}

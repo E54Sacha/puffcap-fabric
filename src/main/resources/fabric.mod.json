@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "puffcap",
+	"version": "${version}",
+	"name": "Puffcap",
+	"description": "Adds the Puffcap, a cute walking mushroom living in dark forests, and the blocks, light and food you craft from its spore caps.",
+	"authors": ["E54Sacha"],
+	"contact": {
+		"sources": "https://github.com/E54Sacha/puffcap-fabric",
+		"issues": "https://github.com/E54Sacha/puffcap-fabric/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/puffcap/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.e54sacha.puffcap.Puffcap"],
+		"client": ["io.github.e54sacha.puffcap.client.PuffcapClient"],
+		"fabric-datagen": ["io.github.e54sacha.puffcap.client.datagen.PuffcapDataGenerator"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "puffcap:white_puffcap_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_white_spore_cap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "puffcap:white_spore_cap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_white_spore_cap"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "puffcap:white_puffcap_block"
+    ]
+  }
+}

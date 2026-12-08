@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "b": "puffcap:brown_puffcap_block"
+  },
+  "pattern": [
+    "bb"
+  ],
+  "result": {
+    "count": 3,
+    "id": "puffcap:brown_spore_carpet"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_light_blue_spore_cap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "puffcap:light_blue_spore_cap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "puffcap:light_blue_spore_lamp"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_light_blue_spore_cap"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "puffcap:light_blue_spore_lamp"
+    ]
+  }
+}

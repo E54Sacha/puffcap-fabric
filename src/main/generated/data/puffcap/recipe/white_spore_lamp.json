@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "g": "minecraft:glass",
+    "n": "minecraft:iron_nugget",
+    "s": "puffcap:white_spore_cap"
+  },
+  "pattern": [
+    "ngn",
+    "gsg",
+    "ngn"
+  ],
+  "result": {
+    "id": "puffcap:white_spore_lamp"
+  }
+}

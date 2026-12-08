@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "puffcap:block/red_spore_carpet"
+  }
+}

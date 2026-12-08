@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "puffcap:pink_puffcap_block"
+  ],
+  "result": {
+    "count": 4,
+    "id": "puffcap:pink_spore_cap"
+  }
+}
