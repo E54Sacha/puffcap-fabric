@@ -92,10 +92,10 @@ Each day ends on something you can demo.
 - **Demo at the end of the day:** the same mod, nicer to play.
 
 ### Day 5: Ship
-- [ ] `/release` command in claude-dev-toolkit: bump the version, write the changelog, build the jar, publish through Minotaur
+- [x] `/release` command in claude-dev-toolkit: bump the version, write the changelog, build the jar, publish through Minotaur
 - [ ] Modrinth page (description, icon, screenshots) and release 1.0.0 published with `/release`
-- [ ] GIF of the Puffcaps in game and Blockbench renders
-- [ ] README with the GIF, the renders, how to install and how to build; licence
+- [x] GIF of the Puffcaps in game and Blockbench renders
+- [x] README with the GIF, the renders, how to install and how to build; licence
 - [ ] Portfolio card with the Modrinth download badge (add-project-to-portfolio)
 - [ ] Make the repo public (you type `/go-public`; it also removes the personal email from the first commit)
 - **Demo at the end of the day:** a friend installs Puffcap from Modrinth and finds one in a dark forest.
