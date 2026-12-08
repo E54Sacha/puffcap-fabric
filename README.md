@@ -105,9 +105,11 @@ docs/                        GIF and screenshots for this README
 
 ## What I learned
 
-- **Reading a huge codebase I didn't write.** Minecraft 26.3 ships with Mojang's own class names. Most of the work was finding the right vanilla class with `javap` and copying how vanilla does it, for example sheep colours and lantern hanging. <!-- TODO: check this is true for you -->
-- **Data generation beats hand-written JSON.** 16 colours × 6 items is a lot of files. Generating them from Java made renaming or adding a colour a one-line change. <!-- TODO: check this is true for you -->
-- **Game tests on a headless server** catch broken recipes in CI, before a friend finds them in game. <!-- TODO: check this is true for you -->
+- **Reading a huge codebase I didn't write.** Minecraft 26.3 ships with Mojang's own class names. Most of the work was finding the right vanilla class with `javap` and copying how vanilla does it, for example sheep colours and lantern hanging.
+- **Data generation beats hand-written JSON.** 16 colours × 6 items is a lot of files. Generating them from Java made renaming or adding a colour a one-line change.
+- **Game tests on a headless server** catch broken recipes in CI, before a friend finds them in game.
+- **Making my own 3D model.** I built the Puffcap in Blockbench from cubes, painted one texture per colour (16 of them), then brought it into the game as an entity model and made it hop in Java.
+- **Publishing a release.** Version number, changelog, a GitHub release with the jar, and a Modrinth page uploaded from Gradle, with the access token kept out of the code and chat.
 
 ## What I'd do differently
 
