@@ -116,6 +116,130 @@ def carpet_rows():
     return ["".join(r) for r in grid]
 
 
+# --- The Puffcap mob -------------------------------------------------------------------------------------------
+# Boxes of the model (same numbers as PuffcapModel.java): name -> (texture u, v, width, height, depth).
+MOB_BOXES = {"cap_bottom": (0, 0, 12, 4, 12), "cap_top": (0, 16, 8, 2, 8), "stem": (32, 16, 6, 6, 6)}
+
+MOB_FIXED = {"e": (58, 36, 30), "p": (242, 150, 160), "m": (196, 104, 104)}  # eyelids, blush, mouth
+
+# The stem's front: sleepy closed eyes, pink cheeks, a tiny mouth. Shadow from the cap on the top row.
+FACE = ["wwwwww", "WWWWWW", "WeWWeW", "pWWWWp", "WWmmWW", "WWWWWW"]
+
+SPAWN_EGG = [
+    "................", "......DDDD......", ".....DMMMMD.....", "....DMLLMMMD....",
+    "....DMLSMMMD....", "...DMLMMMSMMD...", "...DMMMMMMMMD...", "...DMSMMMMSMD...",
+    "...DMMMMMMMMD...", "...DMMMSMMMMD...", "...DMMMMMMSMD...", "....DMMMMMMD....",
+    "....DwWWWWwD....", ".....DWWWWD.....", "......DDDD......", "................",
+]
+
+
+def box_faces(u, v, w, h, d):
+    """Where each face of a box sits on the texture (Minecraft's unfolded-box layout): name -> (x, y, width, height)."""
+    return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d),
+            "side_left": (u, v + d, d, h), "front": (u + d, v + d, w, h),
+            "side_right": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+
+def mob_texture(pal):
+    img = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    rnd = random.Random(5)
+
+    def fill(rect, pick):
+        x0, y0, w, h = rect
+        for y in range(h):
+            for x in range(w):
+                img.putpixel((x0 + x, y0 + y), pal[pick(x, y, w, h)] + (255,))
+
+    def cap_surface(x, y, w, h):
+        return rnd.choice("MMMMMML")
+
+    def cap_side(x, y, w, h):
+        return "D" if y == h - 1 else cap_surface(x, y, w, h)
+
+    def spots(rect, count, size=2):
+        """Stamp a few cream spots (size×size, shaded corner) at random places on a face."""
+        x0, y0, w, h = rect
+        for _ in range(count):
+            sx, sy = rnd.randrange(0, max(1, w - size + 1)), rnd.randrange(0, max(1, h - size + 1))
+            for dy in range(min(size, h)):
+                for dx in range(size):
+                    img.putpixel((x0 + sx + dx, y0 + sy + dy), pal["s" if (dx, dy) == (size - 1, size - 1) else "S"] + (255,))
+
+    lower, top, stem = (box_faces(*MOB_BOXES[k]) for k in ("cap_bottom", "cap_top", "stem"))
+    for name in ("side_left", "front", "side_right", "back"):
+        fill(lower[name], cap_side)
+        fill(top[name], lambda x, y, w, h: cap_surface(x, y, w, h) if y else rnd.choice("LH"))
+        x0, y0, w, h = lower[name]
+        spots((x0, y0, w, h - 1), 2)   # keep the dark bottom edge clean
+    fill(lower["top"], cap_surface)
+    spots(lower["top"], 7)
+    fill(top["top"], lambda x, y, w, h: "H" if 2 <= x <= 3 and 2 <= y <= 3 else cap_surface(x, y, w, h))
+    spots(top["top"], 2)
+    # Underside of the cap: gills, lines running out from the middle.
+    fill(lower["bottom"], lambda x, y, w, h: "w" if (x + y) % 3 == 0 or (x - y) % 3 == 0 else "W")
+    for name in ("side_left", "side_right", "back"):
+        fill(stem[name], lambda x, y, w, h: "w" if y in (0, h - 1) else "W")
+    fill(stem["front"], lambda x, y, w, h: FACE[y][x])
+    fill(stem["bottom"], lambda x, y, w, h: "w")
+    fill(stem["top"], lambda x, y, w, h: "w")
+    return img
+
+
+def write_bbmodel(texture_png, path):
+    """A Blockbench project of the same model, to open, tweak and render in Blockbench."""
+    import base64
+    import io
+    import json
+    import uuid
+
+    # Blockbench measures y upwards from the ground and mirrors x; Java boxes (PuffcapModel) converted here.
+    cubes = {  # name -> (Java x1, y1, z1 in absolute pixels, size w, h, d, texture u, v)
+        "stem": (-3, 18, -3, 6, 6, 6, 32, 16),
+        "cap_bottom": (-6, 14, -6, 12, 4, 12, 0, 0),
+        "cap_top": (-4, 12, -4, 8, 2, 8, 0, 16),
+    }
+    elements, ids = [], {}
+    for name, (x, y, z, w, h, d, u, v) in cubes.items():
+        ids[name] = str(uuid.uuid5(uuid.NAMESPACE_URL, "puffcap/" + name))
+        elements.append({
+            "name": name, "box_uv": True, "rescale": False, "locked": False, "render_order": "default",
+            "from": [-(x + w), 24 - (y + h), z], "to": [-x, 24 - y, z + d], "autouv": 0, "color": 0,
+            "origin": [0, 0, 0], "uv_offset": [u, v], "type": "cube", "uuid": ids[name],
+            "faces": {
+                "north": {"uv": [u + d, v + d, u + d + w, v + d + h], "texture": 0},
+                "east": {"uv": [u, v + d, u + d, v + d + h], "texture": 0},
+                "south": {"uv": [u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h], "texture": 0},
+                "west": {"uv": [u + d + w, v + d, u + 2 * d + w, v + d + h], "texture": 0},
+                "up": {"uv": [u + d + w, v + d, u + d, v], "texture": 0},
+                "down": {"uv": [u + d + 2 * w, v, u + d + w, v + d], "texture": 0},
+            },
+        })
+    buf = io.BytesIO()
+    texture_png.save(buf, "PNG")
+    model = {
+        "meta": {"format_version": "4.10", "model_format": "modded_entity", "box_uv": True},
+        "name": "puffcap", "model_identifier": "puffcap", "modded_entity_version": "Fabric 1.17+",
+        "visible_box": [1, 1, 0], "resolution": {"width": 64, "height": 32},
+        "elements": elements,
+        "outliner": [{
+            "name": "body", "origin": [0, 0, 0], "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, "puffcap/body")), "export": True,
+            "isOpen": True, "visibility": True,
+            "children": [ids["stem"], {
+                "name": "cap", "origin": [0, 6, 0], "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, "puffcap/cap")),
+                "export": True, "isOpen": True, "visibility": True, "children": [ids["cap_bottom"], ids["cap_top"]],
+            }],
+        }],
+        "textures": [{
+            "path": "", "name": "red.png", "folder": "", "namespace": "", "id": "0", "width": 64, "height": 32,
+            "uv_width": 64, "uv_height": 32, "particle": False, "render_mode": "default", "visible": True,
+            "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, "puffcap/texture")),
+            "source": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(),
+        }],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(model, indent=1), encoding="utf-8")
+
+
 def main():
     items, blocks = ASSETS / "textures/item", ASSETS / "textures/block"
     items.mkdir(parents=True, exist_ok=True)
@@ -129,11 +253,19 @@ def main():
         draw(carpet, pal).save(blocks / f"{name}_spore_carpet.png")
     draw(STEW_SOUP, FIXED).save(items / "puffcap_stew.png")
 
+    # The mob: one texture per colour, the spawn egg (red), and the Blockbench project (with the red texture).
+    entity = ASSETS / "textures/entity/puffcap"
+    entity.mkdir(parents=True, exist_ok=True)
+    for name, base in DYES.items():
+        mob_texture(dict(palette(base), **MOB_FIXED)).save(entity / f"{name}.png")
+    draw(SPAWN_EGG, palette(DYES["red"])).save(items / "puffcap_spawn_egg.png")
+    write_bbmodel(mob_texture(dict(palette(DYES["red"]), **MOB_FIXED)), ASSETS.parents[4] / "models/puffcap.bbmodel")
+
     # Mod icon: a red cap, 7x bigger, on a dark-forest green square.
     icon = Image.new("RGBA", (128, 128), (31, 46, 28, 255))
     icon.alpha_composite(draw(CAP, palette(DYES["red"])).resize((112, 112), Image.NEAREST), (8, 8))
     icon.save(ASSETS / "icon.png")
-    print(f"wrote {len(DYES) * 4 + 2} textures to {ASSETS}")
+    print(f"wrote {len(DYES) * 5 + 3} textures to {ASSETS}, and models/puffcap.bbmodel")
 
 
 if __name__ == "__main__":

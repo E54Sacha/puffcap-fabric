@@ -8,6 +8,9 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 
+import net.minecraft.world.item.CreativeModeTabs;
+
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 
 import io.github.e54sacha.puffcap.Puffcap;
@@ -27,6 +30,7 @@ public final class ModCreativeTab {
 				ModBlocks.SPORE_CARPETS.values().forEach(output::accept);
 				ModBlocks.SPORE_LAMPS.values().forEach(output::accept);
 				output.accept(ModItems.PUFFCAP_STEW);
+				output.accept(ModItems.PUFFCAP_SPAWN_EGG);
 			})
 			.build();
 
@@ -35,5 +39,7 @@ public final class ModCreativeTab {
 
 	public static void initialize() {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, KEY, TAB);
+		// Also with the vanilla spawn eggs, where players look for them.
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(tab -> tab.accept(ModItems.PUFFCAP_SPAWN_EGG));
 	}
 }

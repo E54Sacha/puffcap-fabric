@@ -72,12 +72,12 @@ Each day ends on something you can demo.
 - **Demo at the end of the day:** in Minecraft, the Puffcap tab shows 65 items; lamps and carpets light a dark room in every colour and the stew can be eaten.
 
 ### Day 2: The Puffcap
-- [ ] Create a Modrinth account (needed on Day 5)
-- [ ] Model the Puffcap in Blockbench (simple cube shapes first, details only if time is left) and paint its texture; `tools/textures.py` makes the 16 colours
-- [ ] Entity, renderer and model from the Blockbench export, simple waddle animation
-- [ ] Each Puffcap spawns with one of 16 colours (saved with the world) and drops caps of that colour
-- [ ] Behaviour with vanilla goals: wander, look around, flee when hit; spore particles when hurt
-- [ ] Spawns in dark forests; spawn egg
+- [x] Create a Modrinth account (needed on Day 5)
+- [x] Puffcap model (written by Claude as `models/puffcap.bbmodel`, open it in Blockbench) and its texture; `tools/textures.py` makes the 16 colours
+- [x] Entity, renderer and model; hops on its stem, cap squashes when hit, sleepy face with blush
+- [x] Each Puffcap spawns with one of 16 colours (saved with the world) and drops caps of that colour
+- [x] Behaviour with vanilla goals: wander, look around, flee when hit; spore particles when hurt
+- [x] Spawns in dark forests; spawn egg
 - **Demo at the end of the day:** in a new world, walk into a dark forest, find Puffcaps of different colours, hit one and watch it puff spores and flee, then craft its caps into that colour's kit.
 
 ### Day 3: Lantern, bomb and tests

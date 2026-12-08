@@ -15,6 +15,7 @@ public class PuffcapDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModItemTagProvider::new);
 		pack.addProvider(ModRecipeProvider::new);
 		pack.addProvider(ModBlockLootProvider::new);
+		pack.addProvider(ModEntityLootProvider::new);
 		pack.addProvider(ModLanguageProvider.English::new);
 		pack.addProvider(ModLanguageProvider.French::new);
 	}

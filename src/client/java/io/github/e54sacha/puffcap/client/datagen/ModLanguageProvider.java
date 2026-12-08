@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 
 import io.github.e54sacha.puffcap.registry.ModBlocks;
+import io.github.e54sacha.puffcap.registry.ModEntities;
 import io.github.e54sacha.puffcap.registry.ModItems;
 
 /** Names shown in game, one class per language (lang/en_us.json, lang/fr_fr.json). */
@@ -25,6 +26,8 @@ public final class ModLanguageProvider {
 		public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder names) {
 			names.add("itemGroup.puffcap", "Puffcap");
 			names.add(ModItems.PUFFCAP_STEW, "Puffcap Stew");
+			names.add(ModEntities.PUFFCAP, "Puffcap");
+			names.add(ModItems.PUFFCAP_SPAWN_EGG, "Puffcap Spawn Egg");
 			for (DyeColor colour : DyeColor.values()) {
 				String c = english(colour);
 				names.add(ModItems.SPORE_CAPS.get(colour), c + " Spore Cap");
@@ -53,6 +56,8 @@ public final class ModLanguageProvider {
 		public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder names) {
 			names.add("itemGroup.puffcap", "Puffcap");
 			names.add(ModItems.PUFFCAP_STEW, "Ragoût de Puffcap");
+			names.add(ModEntities.PUFFCAP, "Puffcap");
+			names.add(ModItems.PUFFCAP_SPAWN_EGG, "Œuf d’apparition de Puffcap");
 			for (DyeColor colour : DyeColor.values()) {
 				// "chapeau" and "bloc" are masculine, "lampe" is feminine: the colour agrees with each.
 				names.add(ModItems.SPORE_CAPS.get(colour), "Chapeau de spores " + masculine(colour));

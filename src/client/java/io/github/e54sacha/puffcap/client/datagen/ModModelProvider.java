@@ -34,6 +34,7 @@ public class ModModelProvider extends FabricModelProvider {
 	public void generateItemModels(ItemModelGenerators items) {
 		// A flat picture in the hand and the inventory (textures/item/<name>.png).
 		ModItems.SPORE_CAPS.values().forEach(cap -> items.generateFlatItem(cap, ModelTemplates.FLAT_ITEM));
+		items.generateFlatItem(ModItems.PUFFCAP_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 
 		// The stew is two layers: Minecraft's own bowl, then our soup on top. Every vanilla stew is built
 		// from the same bowl, so ours matches them exactly without copying Mojang's texture into the mod.

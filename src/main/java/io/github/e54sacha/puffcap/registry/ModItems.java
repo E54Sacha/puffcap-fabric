@@ -16,6 +16,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
@@ -48,6 +49,10 @@ public final class ModItems {
 					// Gives the bowl back, like vanilla stews.
 					.usingConvertsTo(Items.BOWL)
 	);
+
+	/** Creative-mode egg that spawns a Puffcap of a random colour. */
+	public static final Item PUFFCAP_SPAWN_EGG = register("puffcap_spawn_egg", SpawnEggItem::new,
+			new Item.Properties().spawnEgg(ModEntities.PUFFCAP));
 
 	private ModItems() {
 	}
