@@ -67,8 +67,8 @@ Each day ends on something you can demo.
 - [x] 16 colours of spore caps (puffball), Puffcap Blocks, Spore Lamps (spore orb, framed recipe) and Spore Carpets; Puffcap Stew on vanilla's bowl
 - [x] Recipes, loot tables, item tag, creative tab, English and French names, all generated
 - [x] Try it in the real game (`runClient`)
-- [ ] `fabric-modding` skill in claude-dev-toolkit: exact versions, how to register items, blocks and entities in 26.3, the Gradle commands
-- [ ] Commit and push
+- [x] `fabric-modding` skill in claude-dev-toolkit: exact versions, how to register items, blocks and entities in 26.3, the Gradle commands
+- [x] Commit and push
 - **Demo at the end of the day:** in Minecraft, the Puffcap tab shows 65 items; lamps and carpets light a dark room in every colour and the stew can be eaten.
 
 ### Day 2: The Puffcap
