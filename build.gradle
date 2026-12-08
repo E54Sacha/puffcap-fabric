@@ -1,5 +1,7 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	// Publishes the jar to Modrinth: `./gradlew modrinth` (needs MODRINTH_TOKEN). The /release skill runs it.
+	id 'com.modrinth.minotaur' version '2.10.0'
 }
 
 version = project.mod_version
@@ -70,4 +72,45 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_$projectName" }
 	}
+}
+
+// Modrinth release. The changelog is this version's section of CHANGELOG.md; the project page body is the README.
+// Dry run (uploads nothing): ./gradlew modrinth -PmodrinthDryRun
+modrinth {
+	token = providers.environmentVariable("MODRINTH_TOKEN")
+	projectId = "puffcap"
+	versionNumber = project.mod_version
+	versionName = "Puffcap ${project.mod_version}"
+	versionType = "release"
+	uploadFile = jar
+	gameVersions = [project.minecraft_version]
+	loaders = ["fabric"]
+	dependencies {
+		required.project "fabric-api"
+	}
+	changelog = providers.provider { changelogSection(file("CHANGELOG.md"), project.mod_version) }
+	syncBodyFrom = providers.provider { file("README.md").text }
+	debugMode = providers.gradleProperty("modrinthDryRun").isPresent()
+}
+
+// A dry run uploads nothing, so it doesn't need a real token.
+if (providers.gradleProperty("modrinthDryRun").isPresent()) {
+	modrinth.token = providers.environmentVariable("MODRINTH_TOKEN").orElse("dry-run")
+}
+
+// Minotaur reads the project while it runs, which Gradle's configuration cache doesn't allow.
+tasks.matching { it.name in ["modrinth", "modrinthSyncBody"] }.configureEach {
+	notCompatibleWithConfigurationCache("Minotaur 2.10 uses Task.project at execution time")
+}
+
+/** The lines under "## [version]" in CHANGELOG.md, up to the next version heading. */
+static String changelogSection(File changelog, String version) {
+	def lines = changelog.readLines("UTF-8")
+	def start = lines.findIndexOf { it.startsWith("## [${version}]") }
+	if (start < 0) {
+		throw new GradleException("CHANGELOG.md has no section for ${version}")
+	}
+	def rest = lines.drop(start + 1)
+	def end = rest.findIndexOf { it.startsWith("## [") }
+	return (end < 0 ? rest : rest.take(end)).join("\n").trim()
 }
