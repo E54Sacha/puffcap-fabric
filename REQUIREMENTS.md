@@ -93,11 +93,11 @@ Each day ends on something you can demo.
 
 ### Day 5: Ship
 - [x] `/release` command in claude-dev-toolkit: bump the version, write the changelog, build the jar, publish through Minotaur
-- [ ] Modrinth page (description, icon, screenshots) and release 1.0.0 published with `/release`
+- [x] Modrinth page (description, icon, screenshots) and release 1.0.0 uploaded; GitHub release v1.0.0 with the jar. Left: pick the environment and submit for review
 - [x] GIF of the Puffcaps in game and Blockbench renders
 - [x] README with the GIF, the renders, how to install and how to build; licence
-- [ ] Portfolio card with the Modrinth download badge (add-project-to-portfolio)
-- [ ] Make the repo public (you type `/go-public`; it also removes the personal email from the first commit)
+- [x] Portfolio card (add-project-to-portfolio), downloading from the GitHub release; switch to the Modrinth badge once approved
+- [x] Make the repo public (personal email removed from the first commit)
 - **Demo at the end of the day:** a friend installs Puffcap from Modrinth and finds one in a dark forest.
 
 ## Definition of done
@@ -105,15 +105,15 @@ Each day ends on something you can demo.
 Every item must be testable by someone else.
 
 - [ ] A player can install the mod from its Modrinth page with Fabric Loader and Fabric API on Minecraft 26.3
-- [ ] Puffcaps spawn in dark forests in 16 colours, wander, flee and puff spores when hit, and drop caps of their own colour
-- [ ] In every colour, the Puffcap Block, Spore Lamp, Spore Carpet and Spore Lantern can be crafted and placed; lamps, carpets and lanterns give light
-- [ ] Puffcap Stew can be crafted from any caps and eaten; a Spore Bomb makes mobs glow
-- [ ] Names show in English and French
-- [ ] The game tests pass in CI on every push
+- [x] Puffcaps spawn in dark forests in 16 colours, wander, flee and puff spores when hit, and drop caps of their own colour
+- [x] In every colour, the Puffcap Block, Spore Lamp, Spore Carpet and Spore Lantern can be crafted and placed; lamps, carpets and lanterns give light
+- [x] Puffcap Stew can be crafted from any caps and eaten; a Spore Bomb makes mobs glow
+- [x] Names show in English and French
+- [x] The game tests pass in CI on every push
 - [ ] Version 1.0.0 was released with the `/release` command, and the `fabric-modding` skill is in claude-dev-toolkit
-- [ ] README with a GIF of the Puffcaps, Blockbench renders, how to install and how to build
+- [x] README with a GIF of the Puffcaps, Blockbench renders, how to install and how to build
 - [ ] Portfolio card with the Modrinth download badge
-- [ ] The repo is public
+- [x] The repo is public
 
 ## Risks
 
