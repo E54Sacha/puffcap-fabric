@@ -66,6 +66,23 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 							.define('b', block)
 							.unlockedBy(getHasName(block), has(block))
 							.save(output);
+
+					// Like vanilla's lantern but lighter: a nugget above and below the cap → 2 lanterns.
+					shaped(RecipeCategory.DECORATIONS, ModBlocks.SPORE_LANTERNS.get(colour), 2)
+							.pattern("n")
+							.pattern("s")
+							.pattern("n")
+							.define('n', Items.IRON_NUGGET)
+							.define('s', cap)
+							.unlockedBy(hasCap, has(cap))
+							.save(output);
+
+					// Gunpowder packed with two caps of the colour → 2 bombs; the cloud takes that colour.
+					shapeless(RecipeCategory.COMBAT, ModItems.SPORE_BOMBS.get(colour), 2)
+							.requires(Items.GUNPOWDER)
+							.requires(cap, 2)
+							.unlockedBy(hasCap, has(cap))
+							.save(output);
 				}
 
 				// A bowl and two spore caps of any colour (even two different ones).

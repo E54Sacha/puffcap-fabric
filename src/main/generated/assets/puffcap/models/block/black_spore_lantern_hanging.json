@@ -1,0 +1,6 @@
+{
+  "parent": "puffcap:block/template_spore_lantern_hanging",
+  "textures": {
+    "lantern": "puffcap:block/black_spore_lantern"
+  }
+}

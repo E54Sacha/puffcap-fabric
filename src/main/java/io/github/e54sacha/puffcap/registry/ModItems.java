@@ -20,8 +20,10 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.level.block.DispenserBlock;
 
 import io.github.e54sacha.puffcap.Puffcap;
+import io.github.e54sacha.puffcap.item.SporeBombItem;
 
 /** The mod's items (block items are registered in ModBlocks). */
 public final class ModItems {
@@ -54,7 +56,19 @@ public final class ModItems {
 	public static final Item PUFFCAP_SPAWN_EGG = register("puffcap_spawn_egg", SpawnEggItem::new,
 			new Item.Properties().spawnEgg(ModEntities.PUFFCAP));
 
+	/** Thrown puffball, one per colour: its spore cloud makes mobs glow and pushes them back a little. */
+	public static final Map<DyeColor, Item> SPORE_BOMBS = sporeBombs();
+
 	private ModItems() {
+	}
+
+	private static Map<DyeColor, Item> sporeBombs() {
+		Map<DyeColor, Item> bombs = new EnumMap<>(DyeColor.class);
+		for (DyeColor colour : DyeColor.values()) {
+			bombs.put(colour, register(colour.getName() + "_spore_bomb", props -> new SporeBombItem(colour, props),
+					new Item.Properties().stacksTo(16)));
+		}
+		return Collections.unmodifiableMap(bombs);
 	}
 
 	private static Map<DyeColor, Item> sporeCaps() {
@@ -72,5 +86,7 @@ public final class ModItems {
 
 	/** Called from Puffcap.onInitialize() so the static fields above run at the right time. */
 	public static void initialize() {
+		// Dispensers fire bombs instead of dropping them (uses SporeBombItem.asProjectile).
+		SPORE_BOMBS.values().forEach(DispenserBlock::registerProjectileBehavior);
 	}
 }

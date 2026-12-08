@@ -81,9 +81,9 @@ Each day ends on something you can demo.
 - **Demo at the end of the day:** in a new world, walk into a dark forest, find Puffcaps of different colours, hit one and watch it puff spores and flee, then craft its caps into that colour's kit.
 
 ### Day 3: Lantern, bomb and tests
-- [ ] Spore Lantern in 16 colours: small original 3D model, hangs from a ceiling or stands on a block
-- [ ] Spore Bomb: thrown item, bursts into a spore cloud that gives nearby mobs the Glowing effect
-- [ ] Game tests: the mod loads, every recipe gives the right item, a Puffcap spawns and drops caps of its colour; running in CI
+- [x] Spore Lantern in 16 colours: glowing pod that hangs from a ceiling (sways in the wind, spores drift off) or stands on a block
+- [x] Spore Bomb in 16 colours: thrown item, bursts into a spore cloud that makes nearby mobs glow and pushes them back a little
+- [x] Game tests (8): every recipe in every colour, light levels, hanging lanterns, Puffcap drops and saved colour, bomb glow; `./gradlew build` runs them, so CI does too
 - **Demo at the end of the day:** lanterns hanging in a cave; a bomb thrown into a group of mobs outlines them through walls; CI green.
 
 ### Day 4: Polish

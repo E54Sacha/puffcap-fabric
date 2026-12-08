@@ -1,4 +1,5 @@
-"""Draws Puffcap's textures: 16 colours of spore caps, spore lamps and Puffcap blocks, the stew's soup and the mod icon.
+"""Draws Puffcap's textures: 16 colours of spore caps, Puffcap blocks, lamps, carpets, lanterns and bombs, the mob,
+the stew's soup and the mod icon.
 
 Run from the repo root:  python tools/textures.py
 Each texture is a 16x16 character map; every letter is a colour. Coloured parts use a ramp computed from the dye's base
@@ -114,6 +115,68 @@ def carpet_rows():
             grid[(y + dy) % 16][(x + dx) % 16] = "L"
         grid[y][x] = "g"
     return ["".join(r) for r in grid]
+
+
+def lantern_block_rows():
+    """The lantern's block texture: small areas the 3D model picks from (see template_spore_lantern*.json).
+    Pod side u0-6 v0-7, pod top u6-12 v0-6, stem side u12-14 v0-2, stem end u14-16 v0-2, fibre u12-13 v2-5."""
+    grid = [["."] * 16 for _ in range(16)]
+
+    def put(u, v, rows):
+        for dy, row in enumerate(rows):
+            for dx, ch in enumerate(row):
+                grid[v + dy][u + dx] = ch
+
+    put(0, 0, ["DMLLMD", "MLHHLM", "LHggHL", "LHgXHL", "LHggHL", "MLHHLM", "DMLLMD"])  # glowing pod, bright core
+    put(6, 0, ["DMMMMD", "MLLLLM", "MLHHLM", "MLHHLM", "MLLLLM", "DMMMMD"])
+    put(12, 0, ["Ww", "ww"])
+    put(14, 0, ["WW", "Ww"])
+    put(12, 2, ["w", "W", "w"])
+    return ["".join(r) for r in grid]
+
+
+# The swaying hanging lantern (SporeLanternModel.java): name -> (texture u, v, width, height, depth). Texture 32x32.
+LANTERN_BOXES = {"pod": (0, 0, 6, 7, 6), "stem": (0, 16, 2, 2, 2), "fibre": (8, 16, 1, 3, 1), "tip": (16, 16, 2, 1, 2)}
+POD_SIDE = ["DMLLMD", "MLHHLM", "LHggHL", "LHgXHL", "LHggHL", "MLHHLM", "DMLLMD"]
+POD_END = ["DMMMMD", "MLLLLM", "MLHHLM", "MLHHLM", "MLLLLM", "DMMMMD"]
+
+
+def lantern_entity_texture(pal):
+    """Same drawing as the block texture, unfolded box by box for the swaying model."""
+    img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+
+    def fill(rect, pick):
+        x0, y0, w, h = rect
+        for y in range(h):
+            for x in range(w):
+                img.putpixel((x0 + x, y0 + y), pal[pick(x, y)] + (255,))
+
+    pod = box_faces(*LANTERN_BOXES["pod"])
+    for name in ("side_left", "front", "side_right", "back"):
+        fill(pod[name], lambda x, y: POD_SIDE[y][x])
+    for name in ("top", "bottom"):
+        fill(pod[name], lambda x, y: POD_END[y][x])
+    for box in ("stem", "fibre", "tip"):
+        for rect in box_faces(*LANTERN_BOXES[box]).values():
+            fill(rect, lambda x, y: "W" if (x + y) % 2 else "w")
+    return img
+
+
+# The lantern in the inventory: the pod hanging from its fibre.
+LANTERN_ITEM = [
+    ".......w........", ".......W........", ".......w........", "......wWw.......",
+    "......WWW.......", ".....DMMMD......", "....DLHHHLD.....", "....MHgggHM.....",
+    "....LHgXgHL.....", "....LHgggHL.....", "....MHgggHM.....", "....DLHHHLD.....",
+    ".....DMMMD......", "......DwD.......", "................", "................",
+]
+
+# Spore Bomb: a puffball tied at the top, already leaking a few spores.
+SPORE_BOMB = [
+    "........g.......", "......g...g.....", ".......WWg......", "......wWWw......",
+    ".......ww.......", ".....DDMMDD.....", "...DDMLHHLMDD...", "..DMLHHLLMSSMD..",
+    "..DMLHLMMMSsMD..", ".DMMLLMMMMMMMMD.", ".DMSSMMMMMMLMMD.", ".DMSsMMMMMMMMMD.",
+    "..DMMMMMMSSMMD..", "..DDMMMMMSsMDD..", "....DDDDDDDD....", "................",
+]
 
 
 # --- The Puffcap mob -------------------------------------------------------------------------------------------
@@ -244,20 +307,26 @@ def main():
     items, blocks = ASSETS / "textures/item", ASSETS / "textures/block"
     items.mkdir(parents=True, exist_ok=True)
     blocks.mkdir(parents=True, exist_ok=True)
-    lamp, block, carpet = lamp_rows(), block_rows(), carpet_rows()
+    lamp, block, carpet, lantern = lamp_rows(), block_rows(), carpet_rows(), lantern_block_rows()
     for name, base in DYES.items():
         pal = palette(base)
         draw(CAP, pal).save(items / f"{name}_spore_cap.png")
         draw(lamp, pal).save(blocks / f"{name}_spore_lamp.png")
         draw(block, pal).save(blocks / f"{name}_puffcap_block.png")
         draw(carpet, pal).save(blocks / f"{name}_spore_carpet.png")
+        draw(lantern, pal).save(blocks / f"{name}_spore_lantern.png")
+        draw(LANTERN_ITEM, pal).save(items / f"{name}_spore_lantern.png")
+        draw(SPORE_BOMB, pal).save(items / f"{name}_spore_bomb.png")
     draw(STEW_SOUP, FIXED).save(items / "puffcap_stew.png")
 
     # The mob: one texture per colour, the spawn egg (red), and the Blockbench project (with the red texture).
     entity = ASSETS / "textures/entity/puffcap"
     entity.mkdir(parents=True, exist_ok=True)
+    swaying = ASSETS / "textures/entity/spore_lantern"
+    swaying.mkdir(parents=True, exist_ok=True)
     for name, base in DYES.items():
         mob_texture(dict(palette(base), **MOB_FIXED)).save(entity / f"{name}.png")
+        lantern_entity_texture(palette(base)).save(swaying / f"{name}.png")
     draw(SPAWN_EGG, palette(DYES["red"])).save(items / "puffcap_spawn_egg.png")
     write_bbmodel(mob_texture(dict(palette(DYES["red"]), **MOB_FIXED)), ASSETS.parents[4] / "models/puffcap.bbmodel")
 
@@ -265,7 +334,7 @@ def main():
     icon = Image.new("RGBA", (128, 128), (31, 46, 28, 255))
     icon.alpha_composite(draw(CAP, palette(DYES["red"])).resize((112, 112), Image.NEAREST), (8, 8))
     icon.save(ASSETS / "icon.png")
-    print(f"wrote {len(DYES) * 5 + 3} textures to {ASSETS}, and models/puffcap.bbmodel")
+    print(f"wrote {len(DYES) * 9 + 3} textures to {ASSETS}, and models/puffcap.bbmodel")
 
 
 if __name__ == "__main__":

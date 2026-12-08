@@ -3,6 +3,7 @@ package io.github.e54sacha.puffcap.registry;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 import net.minecraft.core.Registry;
@@ -16,11 +17,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 
 import io.github.e54sacha.puffcap.Puffcap;
+import io.github.e54sacha.puffcap.block.SporeLanternBlock;
 
 /**
- * The mod's blocks, one of each per dye colour (16): "red_puffcap_block", "red_spore_lamp"…
+ * The mod's blocks, one of each per dye colour (16): "red_puffcap_block", "red_spore_lamp", "red_spore_lantern"…
  * Each one also gets an item with the same name, so it can sit in an inventory.
  */
 public final class ModBlocks {
@@ -45,15 +48,31 @@ public final class ModBlocks {
 			.ignitedByLava()
 			.lightLevel(state -> 6));
 
+	/** A small glowing pod (light 13) that hangs under a block or stands on one, like vanilla's lantern. */
+	public static final Map<DyeColor, Block> SPORE_LANTERNS = perColour("spore_lantern",
+			(BiFunction<DyeColor, BlockBehaviour.Properties, Block>) SporeLanternBlock::new, colour -> BlockBehaviour.Properties.of()
+			.mapColor(colour.getMapColor())
+			.strength(0.5F)
+			.sound(SoundType.SHROOMLIGHT)
+			.lightLevel(state -> 13)
+			.noOcclusion()
+			.pushReaction(PushReaction.POPPED));
+
 	private ModBlocks() {
 	}
 
 	/** Registers "<colour>_<name>" for every dye colour, in DyeColor order (white first, pink last). */
 	private static Map<DyeColor, Block> perColour(String name, Function<BlockBehaviour.Properties, Block> factory,
 			Function<DyeColor, BlockBehaviour.Properties> properties) {
+		return perColour(name, (colour, props) -> factory.apply(props), properties);
+	}
+
+	/** Same, for blocks that need to know their own colour (the lantern's drifting spores). */
+	private static Map<DyeColor, Block> perColour(String name, BiFunction<DyeColor, BlockBehaviour.Properties, Block> factory,
+			Function<DyeColor, BlockBehaviour.Properties> properties) {
 		Map<DyeColor, Block> blocks = new EnumMap<>(DyeColor.class);
 		for (DyeColor colour : DyeColor.values()) {
-			blocks.put(colour, register(colour.getName() + "_" + name, factory, properties.apply(colour)));
+			blocks.put(colour, register(colour.getName() + "_" + name, props -> factory.apply(colour, props), properties.apply(colour)));
 		}
 		return Collections.unmodifiableMap(blocks);
 	}

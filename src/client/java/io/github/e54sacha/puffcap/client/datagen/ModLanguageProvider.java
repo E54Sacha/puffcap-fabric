@@ -34,7 +34,10 @@ public final class ModLanguageProvider {
 				names.add(ModBlocks.PUFFCAP_BLOCKS.get(colour), c + " Puffcap Block");
 				names.add(ModBlocks.SPORE_LAMPS.get(colour), c + " Spore Lamp");
 				names.add(ModBlocks.SPORE_CARPETS.get(colour), c + " Spore Carpet");
+				names.add(ModBlocks.SPORE_LANTERNS.get(colour), c + " Spore Lantern");
+				names.add(ModItems.SPORE_BOMBS.get(colour), c + " Spore Bomb");
 			}
+			names.add(ModEntities.SPORE_BOMB, "Spore Bomb");
 		}
 
 		/** "light_blue" → "Light Blue", the same words as vanilla's dyes. */
@@ -59,12 +62,15 @@ public final class ModLanguageProvider {
 			names.add(ModEntities.PUFFCAP, "Puffcap");
 			names.add(ModItems.PUFFCAP_SPAWN_EGG, "Œuf d’apparition de Puffcap");
 			for (DyeColor colour : DyeColor.values()) {
-				// "chapeau" and "bloc" are masculine, "lampe" is feminine: the colour agrees with each.
+				// "chapeau", "bloc", "tapis" are masculine; "lampe", "lanterne", "bombe" are feminine: the colour agrees with each.
 				names.add(ModItems.SPORE_CAPS.get(colour), "Chapeau de spores " + masculine(colour));
 				names.add(ModBlocks.PUFFCAP_BLOCKS.get(colour), "Bloc de Puffcap " + masculine(colour));
 				names.add(ModBlocks.SPORE_LAMPS.get(colour), "Lampe à spores " + feminine(colour));
 				names.add(ModBlocks.SPORE_CARPETS.get(colour), "Tapis de spores " + masculine(colour));
+				names.add(ModBlocks.SPORE_LANTERNS.get(colour), "Lanterne à spores " + feminine(colour));
+				names.add(ModItems.SPORE_BOMBS.get(colour), "Bombe à spores " + feminine(colour));
 			}
+			names.add(ModEntities.SPORE_BOMB, "Bombe à spores");
 		}
 
 		/** The colour words vanilla Minecraft uses in French. */

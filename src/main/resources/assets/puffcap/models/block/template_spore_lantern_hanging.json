@@ -1,0 +1,7 @@
+{
+  "__comment": "Empty on purpose: a hanging lantern sways, so SporeLanternRenderer draws it every frame (SporeLanternModel). This model only gives the break particles their texture.",
+  "textures": {
+    "particle": "#lantern"
+  },
+  "elements": []
+}

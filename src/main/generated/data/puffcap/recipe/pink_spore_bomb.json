@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:gunpowder",
+    "puffcap:pink_spore_cap",
+    "puffcap:pink_spore_cap"
+  ],
+  "result": {
+    "count": 2,
+    "id": "puffcap:pink_spore_bomb"
+  }
+}

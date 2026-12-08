@@ -26,6 +26,15 @@ fabricApi {
 	configureDataGeneration() {
 		client = true
 	}
+	// Game tests live in src/gametest. `./gradlew runGameTest` starts a headless server, runs them and stops;
+	// `./gradlew build` runs them too, so CI fails when one does.
+	configureTests {
+		createSourceSet = true
+		modId = "puffcap-test"
+		enableGameTests = true
+		enableClientGameTests = false // they need a screen, which CI doesn't have
+		eula = true // agrees to the Minecraft EULA for the test server
+	}
 }
 
 dependencies {

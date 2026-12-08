@@ -20,5 +20,6 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		ModBlocks.PUFFCAP_BLOCKS.values().forEach(this::dropSelf);
 		ModBlocks.SPORE_LAMPS.values().forEach(this::dropSelf);
 		ModBlocks.SPORE_CARPETS.values().forEach(this::dropSelf);
+		ModBlocks.SPORE_LANTERNS.values().forEach(this::dropSelf);
 	}
 }

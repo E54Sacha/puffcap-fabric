@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_green_spore_cap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "puffcap:green_spore_cap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "puffcap:green_spore_bomb"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_green_spore_cap"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "puffcap:green_spore_bomb"
+    ]
+  }
+}

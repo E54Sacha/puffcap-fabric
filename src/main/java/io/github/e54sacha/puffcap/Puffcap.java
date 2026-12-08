@@ -7,6 +7,7 @@ import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import io.github.e54sacha.puffcap.registry.ModBlockEntities;
 import io.github.e54sacha.puffcap.registry.ModBlocks;
 import io.github.e54sacha.puffcap.registry.ModCreativeTab;
 import io.github.e54sacha.puffcap.registry.ModEntities;
@@ -22,6 +23,7 @@ public class Puffcap implements ModInitializer {
 		// Loading these classes runs their static fields, which register everything.
 		// Blocks first: their block items must exist before the creative tab lists them.
 		ModBlocks.initialize();
+		ModBlockEntities.initialize(); // after blocks: the lantern's block entity lists the 16 lanterns
 		ModEntities.initialize();   // before items: the spawn egg needs the entity type
 		ModItems.initialize();
 		ModCreativeTab.initialize();

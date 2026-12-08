@@ -24,11 +24,13 @@ public final class ModCreativeTab {
 			.icon(() -> new ItemStack(ModItems.SPORE_CAPS.get(DyeColor.RED)))
 			.title(Component.translatable("itemGroup.puffcap"))
 			.displayItems((params, output) -> {
-				// One group per kind, each in dye order: caps, blocks, carpets, lamps.
+				// One group per kind, each in dye order: caps, blocks, carpets, lamps, lanterns, bombs.
 				ModItems.SPORE_CAPS.values().forEach(output::accept);
 				ModBlocks.PUFFCAP_BLOCKS.values().forEach(output::accept);
 				ModBlocks.SPORE_CARPETS.values().forEach(output::accept);
 				ModBlocks.SPORE_LAMPS.values().forEach(output::accept);
+				ModBlocks.SPORE_LANTERNS.values().forEach(output::accept);
+				ModItems.SPORE_BOMBS.values().forEach(output::accept);
 				output.accept(ModItems.PUFFCAP_STEW);
 				output.accept(ModItems.PUFFCAP_SPAWN_EGG);
 			})

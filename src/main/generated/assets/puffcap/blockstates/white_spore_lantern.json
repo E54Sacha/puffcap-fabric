@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "puffcap:block/white_spore_lantern"
+    },
+    "hanging=true": {
+      "model": "puffcap:block/white_spore_lantern_hanging"
+    }
+  }
+}

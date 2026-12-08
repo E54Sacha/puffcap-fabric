@@ -18,9 +18,20 @@ import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRe
 
 import io.github.e54sacha.puffcap.Puffcap;
 import io.github.e54sacha.puffcap.entity.PuffcapEntity;
+import io.github.e54sacha.puffcap.entity.SporeBombEntity;
 
-/** The Puffcap mob: its type (size, category), its stats, and where it spawns. */
+/** The mod's entities: the Puffcap mob (size, stats, where it spawns) and the thrown Spore Bomb. */
 public final class ModEntities {
+	public static final ResourceKey<EntityType<?>> SPORE_BOMB_KEY = ResourceKey.create(Registries.ENTITY_TYPE, Puffcap.id("spore_bomb"));
+
+	/** Snowball-sized; clients track it within 4 chunks and get its position every 10 ticks, like vanilla throwables. */
+	public static final EntityType<SporeBombEntity> SPORE_BOMB = Registry.register(BuiltInRegistries.ENTITY_TYPE, SPORE_BOMB_KEY,
+			EntityType.Builder.<SporeBombEntity>of(SporeBombEntity::new, MobCategory.MISC)
+					.sized(0.25F, 0.25F)
+					.clientTrackingRange(4)
+					.updateInterval(10)
+					.build(SPORE_BOMB_KEY));
+
 	public static final ResourceKey<EntityType<?>> PUFFCAP_KEY = ResourceKey.create(Registries.ENTITY_TYPE, Puffcap.id("puffcap"));
 
 	/** Fox-sized: 0.6 blocks wide, 0.75 tall. CREATURE = spawns like passive animals. */
