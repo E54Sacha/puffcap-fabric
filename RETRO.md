@@ -11,8 +11,10 @@
   - building a flat stage for the scenes
 
 ### Toolkit changes
-- [ ] Run approved plans through. Once a day or plan is approved, run all its steps. Stop only for public or irreversible actions, failures, or choices only the user can make. (`~/.claude/CLAUDE.md` · S · no bump, outside the toolkit)
-- [ ] "Try it in game" hand-off. Every new item, block or mob ends with where to find it (creative tab, `/give`, `/summon`, biome) and how to test it. (`skills/fabric-modding/SKILL.md` · S · patch)
-- [ ] Texture preview sheet. Before launching the game, show new textures enlarged next to the closest vanilla texture, and make them clearly different. (`skills/fabric-modding/SKILL.md` · S · patch)
-- [ ] Game capture recipe. Launch the dev client straight into a world with a fixed window size, set up scenes with a datapack instead of typed commands, record the GIF with ffmpeg and take screenshots. (`skills/fabric-modding/SKILL.md` · M · patch)
+- [x] Run approved plans through. Once a day or plan is approved, run all its steps. Stop only for public or irreversible actions, failures, or choices only the user can make. (`~/.claude/CLAUDE.md` · S · no bump, outside the toolkit)
+- [x] "Try it in game" hand-off. Every new item, block or mob ends with where to find it (creative tab, `/give`, `/summon`, biome) and how to test it. (`skills/fabric-modding/SKILL.md` · S · patch)
+- [x] Texture preview sheet. Before launching the game, show new textures enlarged next to the closest vanilla texture, and make them clearly different. (`skills/fabric-modding/SKILL.md` · S · patch)
+- [x] Game capture recipe. Launch the dev client straight into a world with a fixed window size, set up scenes with a datapack instead of typed commands, record the GIF with ffmpeg and take screenshots. (`skills/fabric-modding/SKILL.md` · M · patch)
 - [x] Token check pitfall. Test a token on the endpoint you'll use, not `/v2/user`. (`skills/fabric-modding/SKILL.md` · done in 84ad55a)
+
+Done in claude-dev-toolkit v0.6.0 (and the CLAUDE.md rule) on 2026-12-08.
